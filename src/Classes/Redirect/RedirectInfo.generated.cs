@@ -100,7 +100,7 @@ namespace XperienceCommunity.Redirects
         /// <param name="info">Serialization info.</param>
         /// <param name="context">Streaming context.</param>
         protected RedirectInfo(SerializationInfo info, StreamingContext context)
-            : base(info, context)
+            : base(TYPEINFO)
         {
         }
 
