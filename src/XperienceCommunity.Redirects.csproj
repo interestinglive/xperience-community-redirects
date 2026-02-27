@@ -21,8 +21,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Kentico.Xperience.Admin" Version="30.8.0" />
-      <PackageReference Include="Kentico.Xperience.Core" Version="30.8.0" />
+      <PackageReference Include="Kentico.Xperience.Admin" Version="30.9.0" />
+      <PackageReference Include="Kentico.Xperience.Core" Version="30.9.0" />
       <None Include="..\images\logo.png">
         <Pack>True</Pack>
         <PackagePath></PackagePath>
