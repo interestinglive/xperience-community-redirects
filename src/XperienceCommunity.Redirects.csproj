@@ -15,15 +15,15 @@
         <RepositoryType>git</RepositoryType>
         <PackageTags>kentico xperience urlredirects 301redirects</PackageTags>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<Version>1.0.3</Version>
-		<PackageReleaseNotes>Fixed an issue where it was not possible to create redirects</PackageReleaseNotes>
+		<Version>1.0.4</Version>
+		<PackageReleaseNotes>Added Xperience by Kentico 31.5.1 support, fixed secured target pages being reported as deleted, and normalized absolute source URLs.</PackageReleaseNotes>
 		<PackageIcon>logo.png</PackageIcon>
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Kentico.Xperience.Admin" Version="31.2.1" />
-      <PackageReference Include="Kentico.Xperience.Core" Version="31.2.1" />
-      <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.10.3" />
+      <PackageReference Include="Kentico.Xperience.Admin" Version="31.5.1" />
+      <PackageReference Include="Kentico.Xperience.Core" Version="31.5.1" />
+      <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.16.0" />
       <None Include="..\images\logo.png">
         <Pack>True</Pack>
         <PackagePath></PackagePath>
