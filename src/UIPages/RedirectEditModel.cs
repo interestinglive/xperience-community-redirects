@@ -27,7 +27,7 @@ internal class RedirectEditModel
 
     public void MapToRedirectInfo(RedirectInfo info)
     {
-        info.RedirectSourceUrl = SourceUrl?.ToLower();
+        info.RedirectSourceUrl = RedirectSourceUrlNormalizer.Normalize(SourceUrl);
         info.RedirectTargetWebPageItemGUID = TargetWebPageItem.First().WebPageGuid;
     }
 }

@@ -42,7 +42,7 @@ public class RedirectMiddleware
             return;
         }
         
-        string requestPath = context.Request.Path.Value?.ToLower() ?? string.Empty;
+        string requestPath = RedirectSourceUrlNormalizer.Normalize(context.Request.Path.Value);
 
         foreach (string excludedPath in ExcludedStartingPaths)
         {
@@ -61,7 +61,11 @@ public class RedirectMiddleware
             return;
         }
         
-        RedirectInfo matchingRedirectInfo = allRedirects.FirstOrDefault(r => r.RedirectSourceUrl == requestPath);
+        RedirectInfo? matchingRedirectInfo = allRedirects.FirstOrDefault(r =>
+            string.Equals(
+                RedirectSourceUrlNormalizer.Normalize(r.RedirectSourceUrl),
+                requestPath,
+                StringComparison.OrdinalIgnoreCase));
 
         if (matchingRedirectInfo != null)
         {

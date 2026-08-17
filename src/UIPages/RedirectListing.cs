@@ -1,7 +1,6 @@
 ﻿using System.Globalization;
 using CMS.Base;
 using CMS.ContentEngine;
-using CMS.ContentEngine.Internal;
 using CMS.DataEngine;
 using CMS.Helpers;
 using CMS.Membership;
@@ -25,12 +24,14 @@ public class RedirectListing : ListingPage
 {
     protected override string ObjectType => RedirectInfo.OBJECT_TYPE;
 
-    private readonly IContentQueryExecutor _executor;
+    private readonly IInfoProvider<WebPageItemInfo> _webPageItemInfoProvider;
     private readonly IWebPageUrlRetriever _webPageUrlRetriever;
     
-    public RedirectListing(IContentQueryExecutor executor, IWebPageUrlRetriever webPageUrlRetriever)
+    public RedirectListing(
+        IInfoProvider<WebPageItemInfo> webPageItemInfoProvider,
+        IWebPageUrlRetriever webPageUrlRetriever)
     {
-        _executor = executor;
+        _webPageItemInfoProvider = webPageItemInfoProvider;
         _webPageUrlRetriever = webPageUrlRetriever;
     }
 
@@ -58,21 +59,19 @@ public class RedirectListing : ListingPage
         
         if (webPageItemGuid != Guid.Empty)
         {
-            var pageQuery = new ContentItemQueryBuilder()
-                .ForContentTypes(parameters =>
-                    parameters.ForWebsite([webPageItemGuid], includeUrlPath: false)
-                )
-                .Parameters(parameters => 
-                    parameters
-                        .Columns(nameof(WebPageItemInfo.WebPageItemID))
-                        .TopN(1)
-                );
+            int webPageItemId = _webPageItemInfoProvider.Get()
+                .WhereEquals(nameof(WebPageItemInfo.WebPageItemGUID), webPageItemGuid)
+                .TopN(1)
+                .Column(nameof(WebPageItemInfo.WebPageItemID))
+                .GetScalarResult<int>();
 
-            var result = _executor.GetMappedResult<IWebPageFieldsSource>(pageQuery).Result.FirstOrDefault();
-
-            if (result != null)
+            if (webPageItemId > 0)
             {
-                string pageUrl = _webPageUrlRetriever.Retrieve(result.SystemFields.WebPageItemID, GetDefaultLanguageName()).Result.RelativePath;
+                string pageUrl = _webPageUrlRetriever
+                    .Retrieve(webPageItemId, GetDefaultLanguageName())
+                    .GetAwaiter()
+                    .GetResult()
+                    .RelativePath;
 
                 if (pageUrl != null)
                 {
